@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasanth Sangaraju - LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A;
+  --ink2: #1E2535;
+  --blue: #1A4FD6;
+  --blue-mid: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --blue-pale2: #DBEAFE;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --rule: #E2E8F0;
+  --bg: #F8FAFD;
+  --white: #FFFFFF;
+  --red-bg: #FEF2F2;
+  --red: #991B1B;
+  --red-mid: #DC2626;
+  --green-bg: #F0FDF4;
+  --green: #166534;
+  --green-mid: #16A34A;
+  --amber-bg: #FFFBEB;
+  --amber: #92400E;
+  --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+.cover { background: var(--ink); color: white; padding: 72px 64px 56px; position: relative; overflow: hidden; min-height: 320px; }
+.cover::before { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%),
+              radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%);
+  pointer-events: none; }
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 580px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 140px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 40px; text-align: right; }
+
+.col-head { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+.mini-list { list-style: none; }
+.mini-list li { font-size: 12.5px; line-height: 1.5; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; }
+.mini-list li:last-child { border-bottom: none; }
+.mini-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-mid); flex-shrink: 0; margin-top: 7px; }
+.mini-list.good li::before { background: var(--green-mid); }
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); }
+
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.search-string { background: var(--ink); color: var(--blue-light); font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 12px 16px; border-radius: 8px; margin: 8px 0; word-break: break-word; line-height: 1.7; }
+.note-line { font-size: 12.5px; color: var(--slate); margin: 6px 0 0; line-height: 1.6; }
+.footer { background: var(--ink); color: rgba(255,255,255,0.4); text-align: center; padding: 24px; font-size: 11px; letter-spacing: 0.08em; margin-top: 40px; }
+
+@media (max-width: 640px) {
+  .cover { padding: 40px 24px; }
+  .cover-name { font-size: 36px; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .container { padding: 0 18px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">Ark Abroad · LinkedIn Rebuild Playbook</div>
+    <h1 class="cover-name">Prasanth Sangaraju</h1>
+    <p class="cover-positioning">A QUT Data Science graduate who has already shipped a Power BI dashboard a real business runs on, with two years of enterprise delivery at Infosys behind it.</p>
+    <div class="cover-chips">
+      <span class="chip primary">Data Analyst</span>
+      <span class="chip primary">Business Analyst</span>
+      <span class="chip">Systems Analyst</span>
+      <span class="chip">485 Visa to Mar 2029</span>
+      <span class="chip">Brisbane, QLD</span>
+    </div>
+    <div class="cover-meta">Prepared June 2026 · Confidential · Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="rule"></div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-label">Profile Score</div>
+      <div class="score-row"><span class="score-label">Headline</span><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><span class="score-val">4/10</span></div>
+      <div class="score-row"><span class="score-label">About</span><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:30%"></div></div><span class="score-val">3/10</span></div>
+      <div class="score-row"><span class="score-label">Experience</span><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:50%"></div></div><span class="score-val">5/10</span></div>
+      <div class="score-row"><span class="score-label">Skills</span><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:40%"></div></div><span class="score-val">4/10</span></div>
+      <div class="score-row"><span class="score-label">Recruiter visibility</span><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:50%"></div></div><span class="score-val">5/10</span></div>
+    </div>
+
+    <div class="card">
+      <div class="col-head">What Is Costing You Interviews</div>
+      <ul class="mini-list">
+        <li>Headline ends "Open to Roles in Australia and Remote"</li>
+        <li>Pinned skills are Agile, Pandas, Confluence</li>
+        <li>About section is effectively empty</li>
+        <li>Your $3M dashboard is nowhere near the top</li>
+        <li>No work-rights signal, so sponsorship looks unclear</li>
+        <li>Name displays in lowercase as "prasanth"</li>
+        <li>"Open to Remote" pulls you out of Brisbane searches</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="col-head">What Is Working</div>
+      <ul class="mini-list good">
+        <li>A real Power BI dashboard, live on GitHub</li>
+        <li>QUT Master of IT in Data Science, a local degree</li>
+        <li>Two years of enterprise experience at Infosys</li>
+        <li>Genuine client-presentation experience</li>
+        <li>An in-demand stack: Power BI, SQL, Python</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">Root cause: your profile lists tools but never shows the one dashboard a business actually ran on.</div>
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="rule"></div>
+
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-title">Profile Photo</div>
+      <ul class="play-list">
+        <li>Plain, light background. No busy rooms, no other people.</li>
+        <li>Face fills 60 to 70 percent of the frame, shoulders up.</li>
+        <li>Business casual. A collared shirt is enough for a data role.</li>
+        <li>Natural daylight near a window. Export at 800x800px.</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">Banner</div>
+      <ul class="play-list">
+        <li>Build it free in Canva at exactly 1584x396px.</li>
+        <li>Dark background, charcoal or deep navy, thin blue accent.</li>
+        <li>Keep the lower-left clear so your photo circle covers nothing.</li>
+      </ul>
+      <div class="copy-block" style="margin-top:10px;"><span class="copy-label">Banner Text</span>Prasanth Sangaraju
+Data and Business Analyst
+Power BI · SQL · Python · Brisbane, QLD</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">Custom URL and Name</div>
+      <ul class="play-list">
+        <li>Current URL: linkedin.com/in/prasanthsangaraju</li>
+        <li>Set a clean version: linkedin.com/in/prasanth-sangaraju</li>
+        <li>Fix your display name so "Prasanth" is capitalised. Small detail, wrong signal right now.</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">Open to Work</div>
+      <ul class="play-list">
+        <li>Set to Recruiters Only, so no green banner sits on your photo.</li>
+        <li>Titles: Data Analyst, Junior Data Analyst, Business Analyst, Junior Business Analyst, Systems Analyst, Business Intelligence Analyst.</li>
+        <li>Location Brisbane. On-site and Hybrid. Available immediately.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <div class="section-title">Headline</div>
+  <div class="rule"></div>
+
+  <div class="copy-block"><span class="copy-label">Primary Headline, Copy This</span>Data Analyst and Business Analyst | QUT Master of IT (Data Science) | Power BI, SQL, Python | Brisbane | Full Work Rights to 2029</div>
+  <p class="note-line">Leads with the exact title recruiters filter for, names the local degree, front-loads the three tools in the job ads, and removes the sponsorship question in one line.</p>
+
+  <div class="copy-block" style="margin-top:18px;"><span class="copy-label">Alternate Headline, Differentiator First</span>I build Power BI dashboards businesses actually run on | Data and Business Analyst | SQL, Python, DAX | Ex-Infosys | QUT Data Science | Brisbane</div>
+  <p class="note-line">Opens with proof instead of a job title, which stands out in a feed full of identical "Data Analyst" headlines. Use this one if you want the profile to feel more senior.</p>
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <div class="section-title">About Section</div>
+  <div class="rule"></div>
+
+  <div class="copy-block"><span class="copy-label">Paste Into LinkedIn, About</span>I am at my best when the data is a mess and nobody trusts it yet. Missing values, records that do not match, a spreadsheet everyone avoids. That is usually where the real answer is hiding, and finding it is the part I enjoy most.
+
+At a Brisbane furniture business, I built a three-page Power BI dashboard from live invoicing data. It gave the owner a clear view of $3M in revenue and flagged nearly $155k in overdue payments that needed chasing. On a university capstone, I cleaned and analysed over 761,000 records in Python and built a live dashboard a team of educators used every week.
+
+Before Australia, I spent two years at Infosys building enterprise software for large international clients, then came here to specialise and finished a Master of IT in Data Science at QUT.
+
+What I bring:
+
+Power BI, SQL and Python, used on real data that a business actually relied on.
+
+A habit of validating before I report, so the numbers hold up when someone questions them.
+
+The knack for explaining a finding to a non-technical person and having them act on it.
+
+I am looking for Data Analyst, Business Analyst or Systems Analyst roles in Brisbane, across tech, finance and government. I hold full work rights to March 2029.
+
+prasanthvarma06@gmail.com
++61 451 840 647</div>
+  <div class="callout green">The opening line is a point of view, not a summary. It signals that you have actually done the work, because only someone who has talks about messy data that way.</div>
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <div class="section-title">Experience</div>
+  <div class="rule"></div>
+
+  <div class="card card-accent">
+    <div class="card-title">Sales and Data Analyst, A2Z Furniture</div>
+    <div class="card-sub">Brisbane, QLD · 2023 to Present</div>
+    <div class="callout amber">Titled Sales and Data Analyst because the data work is real and sits on your GitHub, even though the day to day also included the sales floor.</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:6px;">A Brisbane furniture retailer where I worked the sales floor while studying, and built the reporting the owner now relies on.</p>
+    <ul class="play-list">
+      <li>Built a 3-page Power BI dashboard from live Xero data, modelling a 6-table star schema with 9 DAX measures.</li>
+      <li>Flagged $154,920 in 90-plus-day overdue receivables by ranking accounts by severity for targeted collection.</li>
+      <li>Identified the top product line at $246k revenue, feeding straight into stock purchasing decisions.</li>
+      <li>Presented weekly sales and delivery KPIs to the owner, turning raw numbers into clear actions.</li>
+    </ul>
+    <div class="tools-line">Tools: Power BI, DAX, Power Query, Xero, Excel</div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title">Data Analyst, Switch4Schools (QUT Capstone)</div>
+    <div class="card-sub">Brisbane, QLD · Jan 2025 to Dec 2025</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:6px;">A QUT industry capstone with an educational wellbeing platform, where I was the only data student on the team.</p>
+    <ul class="play-list">
+      <li>Cleaned and analysed over 761,000 student records in Python, handling missing values and inconsistent entries.</li>
+      <li>Ran exploratory analysis to surface engagement and wellbeing trends across multiple schools.</li>
+      <li>Built and deployed a live Flask and Plotly dashboard, cutting manual reporting effort by around 40 percent.</li>
+      <li>Presented findings to the client on weekly calls and turned them into recommendations the team used.</li>
+    </ul>
+    <div class="tools-line">Tools: Python (Pandas, NumPy), Plotly, Flask, Jupyter</div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title">Systems Engineer and iOS Developer, Infosys</div>
+    <div class="card-sub">India · May 2021 to Apr 2023</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:6px;">Infosys is one of the world's largest IT services firms, and I delivered enterprise software for major international clients there.</p>
+    <ul class="play-list">
+      <li>Built enterprise iOS applications in Swift for large global clients within Agile delivery teams.</li>
+      <li>Used SQL for database queries and data extraction supporting reporting and application features.</li>
+      <li>Delivered a rail safety and maintenance app that digitised a paper-based inspection process for a government client.</li>
+      <li>Worked across full Agile and SCRUM cycles, coordinating with cross-team stakeholders through delivery.</li>
+    </ul>
+    <div class="tools-line">Tools: SQL, Swift, C#, Agile / SCRUM, Jira</div>
+  </div>
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <div class="section-title">Education and Certifications</div>
+  <div class="rule"></div>
+
+  <div class="card card-accent">
+    <div class="card-title">Master of Information Technology (Data Science)</div>
+    <div class="card-sub">Queensland University of Technology · Brisbane · 2025</div>
+    <p style="font-size:13px;color:var(--ink2);">Covered data analysis, statistics, machine learning, database design and visualisation, taught through Python, SQL and BI tools. It is your strongest local credential and maps directly onto Data Analyst, Business Analyst and Systems Analyst roles.</p>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title">Bachelor of Engineering, Electronics and Communications</div>
+    <div class="card-sub">RMK College of Engineering and Technology · India · 2020</div>
+    <p style="font-size:13px;color:var(--ink2);">Built the analytical and problem-solving foundation you now apply to data. It is also what opened the door to your systems engineering role at Infosys.</p>
+  </div>
+
+  <div class="callout blue"><strong>Certifications:</strong> none are currently listed, and that is fine. Your completed QUT Masters carries the credential weight a recruiter is looking for, so nothing extra is needed to start applying.</div>
+</div>
+
+<!-- SECTION 07 -->
+<div class="section">
+  <div class="section-num">Section 07</div>
+  <div class="section-title">Skills</div>
+  <div class="rule"></div>
+
+  <div class="card-label">Pin These Five, In This Order</div>
+  <div class="skill-pills">
+    <span class="skill-pill top">Power BI</span>
+    <span class="skill-pill top">SQL</span>
+    <span class="skill-pill top">Python</span>
+    <span class="skill-pill top">DAX</span>
+    <span class="skill-pill top">Data Analysis</span>
+  </div>
+
+  <div class="skill-group-label">Technical</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Power BI</span>
+    <span class="skill-pill regular">SQL</span>
+    <span class="skill-pill regular">Python</span>
+    <span class="skill-pill regular">DAX</span>
+    <span class="skill-pill regular">Power Query</span>
+    <span class="skill-pill regular">Pandas</span>
+    <span class="skill-pill regular">NumPy</span>
+    <span class="skill-pill regular">Excel (Advanced)</span>
+    <span class="skill-pill regular">Plotly</span>
+    <span class="skill-pill regular">Flask</span>
+  </div>
+
+  <div class="skill-group-label">Domain</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Data Cleaning</span>
+    <span class="skill-pill regular">Data Modelling</span>
+    <span class="skill-pill regular">Exploratory Data Analysis</span>
+    <span class="skill-pill regular">Statistical Analysis</span>
+    <span class="skill-pill regular">Dashboard Development</span>
+    <span class="skill-pill regular">Business Intelligence</span>
+    <span class="skill-pill regular">Data Visualisation</span>
+  </div>
+
+  <div class="skill-group-label">Methodology</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Agile / SCRUM</span>
+    <span class="skill-pill regular">Stakeholder Reporting</span>
+    <span class="skill-pill regular">Requirements Analysis</span>
+    <span class="skill-pill regular">Git / GitHub</span>
+  </div>
+
+  <div class="skill-group-label" style="margin-top:24px;">Languages</div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">English</div>
+      <div class="card-sub" style="text-transform:uppercase;letter-spacing:0.06em;font-size:10px;">Full Professional</div>
+      <p style="font-size:12.5px;color:var(--ink2);">Every Brisbane analyst role runs in English, and you have already done a Masters and weekly client presentations in it.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Telugu</div>
+      <div class="card-sub" style="text-transform:uppercase;letter-spacing:0.06em;font-size:10px;">Native</div>
+      <p style="font-size:12.5px;color:var(--ink2);">A second native language adds value in multicultural Brisbane teams. Adjust the level if it does not match.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Hindi</div>
+      <div class="card-sub" style="text-transform:uppercase;letter-spacing:0.06em;font-size:10px;">Professional Working</div>
+      <p style="font-size:12.5px;color:var(--ink2);">Useful across India-linked business and large, diverse organisations. Adjust the level if it does not match.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 -->
+<div class="section">
+  <div class="section-num">Section 08</div>
+  <div class="section-title">Featured and Content</div>
+  <div class="rule"></div>
+
+  <div class="three-col">
+    <div class="card card-accent">
+      <div class="card-label">Pin 1</div>
+      <div class="card-title">Your first post</div>
+      <p style="font-size:12.5px;color:var(--ink2);">Once you publish the Day 1 post below, pin it here so every visitor sees how you think first.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Pin 2</div>
+      <div class="card-title">QUT Masters certificate</div>
+      <p style="font-size:12.5px;color:var(--ink2);">Upload the certificate or a clean PDF. Your strongest Australian credential should be visible without scrolling.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Pin 3</div>
+      <div class="card-title">A2Z Power BI dashboard</div>
+      <p style="font-size:12.5px;color:var(--ink2);">Link the repo at github.com/prasanthvar/a2z-furniture-sales-dashboard. This is your single best piece of proof.</p>
+    </div>
+  </div>
+
+  <div class="card-label" style="margin-top:24px;">Three Posts, Ten Days</div>
+  <div class="post-carousel">
+    <div class="post-slides">
+
+      <div class="post-slide active">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">PS</div>
+            <div>
+              <div class="post-name">Prasanth Sangaraju</div>
+              <div class="post-tagline">Data and Business Analyst · Power BI · SQL · Python</div>
+            </div>
+            <div class="post-day-pill">Day 1</div>
+          </div>
+          <div class="post-body">Most dashboards answer questions nobody asked.
+
+I learned this the slow way. Early on I built reports that were technically clean and completely ignored. Nice charts. No decisions changed.
+
+The shift came when I stopped asking "what can I show" and started asking "what will someone do differently after seeing this".
+
+On one reporting job, the owner was sure cash flow was fine. The data said nearly $155k was sitting more than 90 days overdue. The fix was not a smarter model. It was ranking the overdue accounts by severity so the team knew who to call first.
+
+Same data. Ordered differently. A completely different action that week.
+
+That is the part of analytics I care about. Not the chart. The decision the chart changes.
+
+When you build a report, do you start from the data you have, or the decision someone actually needs to make?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">PS</div>
+            <div>
+              <div class="post-name">Prasanth Sangaraju</div>
+              <div class="post-tagline">Data and Business Analyst · Power BI · SQL · Python</div>
+            </div>
+            <div class="post-day-pill">Day 5</div>
+          </div>
+          <div class="post-body">Nobody warned me that moving countries would mean starting my career over.
+
+Back home I spent two years building software for large enterprise clients. I arrived in Australia and, for a while, the most recent line on my resume was a casual retail job.
+
+It is a strange feeling. You know what you can do. The market just has not seen it yet.
+
+So I stopped waiting to be noticed and started building proof. I took the messy invoicing data where I was working and turned it into something the owner actually used to run the business.
+
+Nobody assigned me that. I did it because sitting on skills you cannot show is its own kind of frustration.
+
+Here is what it taught me. In a competitive market you do not get hired for your potential. You get hired for the thing you can point to.
+
+If you have moved countries to build a career here, what was the moment people finally took you seriously?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">PS</div>
+            <div>
+              <div class="post-name">Prasanth Sangaraju</div>
+              <div class="post-tagline">Data and Business Analyst · Power BI · SQL · Python</div>
+            </div>
+            <div class="post-day-pill">Day 10</div>
+          </div>
+          <div class="post-body">There are over 4,000 data analyst roles open in Australia right now, and the market still calls it a skills shortage.
+
+So why does getting hired feel so hard?
+
+I do not think the gap is demand. It is proof. Most ads want the same three things: SQL, Power BI, and someone who can turn a messy table into a decision a manager trusts.
+
+The tools are learnable. Plenty of people have them. What is rarer is being able to show the moment your work changed what someone did next.
+
+That is the real bar now. Not "I know Power BI". More like "here is the dashboard a real business ran on, and here is the call it helped them make".
+
+The analysts getting hired are not the ones with the longest tool list. They are the ones who can point to one decision they moved.
+
+If you hire analysts, what makes you trust a candidate you have never worked with?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="post-nav">
+      <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+      <div class="post-dots">
+        <div class="post-dot active" id="dot-0"></div>
+        <div class="post-dot" id="dot-1"></div>
+        <div class="post-dot" id="dot-2"></div>
+      </div>
+      <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:16px;">After these three, move to maintenance mode. Post twice a week.<br>Engage with other people's industry posts every day. That is all it takes to stay visible.</div>
+</div>
+
+<!-- SECTION 09 -->
+<div class="section">
+  <div class="section-num">Section 09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+  <div class="rule"></div>
+
+  <p class="note-line" style="margin-bottom:6px;">Connect with the person you would report to, not HR. Open the note with their first name, then paste this:</p>
+  <div class="copy-block"><span class="copy-label">Connection Note, Under 300 Characters</span>Hi, I am a QUT Data Science graduate in Brisbane, hands-on with Power BI, SQL and Python. I recently built a dashboard from live invoicing data that flagged $155k in overdue payments. I am exploring data and BI roles and would value connecting with someone in your analytics team.</div>
+
+  <p class="note-line" style="margin:14px 0 4px;">To find the right person, type the company name in LinkedIn search, switch to People, set Location to Greater Brisbane Area, then add:</p>
+  <div class="search-string">("Data Analytics Manager" OR "BI Manager" OR "Head of Data" OR "Analytics Lead")</div>
+
+  <div style="margin-top:18px;">
+    <div class="company-card">
+      <div class="company-name">Suncorp Group</div>
+      <div class="company-type">Finance and insurance, Brisbane head office</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">BI Analyst</span><span class="company-role-tag">Business Analyst</span></div>
+      <div class="company-find">Find: Analytics Manager, Data and Insights Lead</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Aurizon</div>
+      <div class="company-type">Rail freight, Brisbane head office</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">BI Analyst</span><span class="company-role-tag">Systems Analyst</span></div>
+      <div class="company-find">Find: Manager Data and Analytics</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Super Retail Group</div>
+      <div class="company-type">Retail, Brisbane head office (Supercheap Auto, Rebel, BCF)</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Merchandise Analyst</span><span class="company-role-tag">BI Analyst</span></div>
+      <div class="company-find">Find: Analytics Lead, Merchandise Analytics Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Bank of Queensland</div>
+      <div class="company-type">Banking, Brisbane head office</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Business Analyst</span></div>
+      <div class="company-find">Find: Data Analytics Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">TechnologyOne</div>
+      <div class="company-type">Enterprise software, Brisbane based ASX company</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Systems Analyst</span></div>
+      <div class="company-find">Find: Product Data Lead, BI Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Virgin Australia</div>
+      <div class="company-type">Aviation, Brisbane head office</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Commercial Analyst</span><span class="company-role-tag">BI Analyst</span></div>
+      <div class="company-find">Find: Data and Analytics Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Domino's Pizza Enterprises</div>
+      <div class="company-type">Tech-retail, Brisbane head office</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Insights Analyst</span></div>
+      <div class="company-find">Find: Data and Insights Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Data#3</div>
+      <div class="company-type">IT services, Brisbane based ASX company</div>
+      <div class="company-roles"><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">BI Consultant</span><span class="company-role-tag">Systems Analyst</span></div>
+      <div class="company-find">Find: Data and Analytics Practice Lead</div>
+    </div>
+  </div>
+
+  <div class="callout amber">A note on government roles: many permanent Queensland Government analyst positions require PR or citizenship, but contract and labour-hire roles are often open to 485 holders. Target those through recruiters and contract postings until your PR is in progress.</div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+  <div class="section-num">Section 10</div>
+  <div class="section-title">In Order. Don't Jump Ahead.</div>
+  <div class="rule"></div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Foundations</div>
+    <div class="checklist-item"><span class="check-box"></span>Upload the new profile photo</div>
+    <div class="checklist-item"><span class="check-box"></span>Add the 1584x396 Canva banner with the text provided</div>
+    <div class="checklist-item"><span class="check-box"></span>Set the custom URL and fix the lowercase name</div>
+    <div class="checklist-item"><span class="check-box"></span>Turn on Open to Work, Recruiters Only, with the six titles</div>
+    <div class="checklist-item"><span class="check-box"></span>Set location to Brisbane, on-site and hybrid, available immediately</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 to 2, Copy</div>
+    <div class="checklist-item"><span class="check-box"></span>Replace the headline with the primary version</div>
+    <div class="checklist-item"><span class="check-box"></span>Paste in the new About section</div>
+    <div class="checklist-item"><span class="check-box"></span>Rewrite the A2Z experience entry</div>
+    <div class="checklist-item"><span class="check-box"></span>Rewrite the Switch4Schools entry</div>
+    <div class="checklist-item"><span class="check-box"></span>Rewrite the Infosys entry</div>
+    <div class="checklist-item"><span class="check-box"></span>Add both education descriptions</div>
+    <div class="checklist-item"><span class="check-box"></span>Pin the top five skills in order</div>
+    <div class="checklist-item"><span class="check-box"></span>Add the full skills list and the three languages</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Content</div>
+    <div class="checklist-item"><span class="check-box"></span>Publish Post 1</div>
+    <div class="checklist-item"><span class="check-box"></span>Pin Post 1 to Featured</div>
+    <div class="checklist-item"><span class="check-box"></span>Add the QUT Masters credential to Featured</div>
+    <div class="checklist-item"><span class="check-box"></span>Add the GitHub dashboard link to Featured</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 3, Outreach</div>
+    <div class="checklist-item"><span class="check-box"></span>Send the eight target-company connection requests</div>
+    <div class="checklist-item"><span class="check-box"></span>Connect with three to five Brisbane data and IT recruiters</div>
+    <div class="checklist-item"><span class="check-box"></span>Send both recommendation requests</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 5 and Day 10</div>
+    <div class="checklist-item"><span class="check-box"></span>Publish Post 2 on Day 5</div>
+    <div class="checklist-item"><span class="check-box"></span>Publish Post 3 on Day 10</div>
+    <div class="checklist-item"><span class="check-box"></span>Engage with industry posts daily throughout</div>
+  </div>
+
+  <div class="callout green">Finished, your profile stops reading like one more graduate listing and starts leading with proof: a $3M dashboard, 761,000 records cleaned, a QUT Masters, and clear work rights. In a Brisbane market with thousands of open analyst roles but heavy competition, that visible proof is what moves you from silence to recruiters opening your profile. Three interviews inside 90 days is a realistic target if you work the outreach as steadily as the profile.</div>
+
+  <div class="card-label" style="margin-top:28px;">Recommendations</div>
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-title">Priority 1, QUT capstone teammate or supervisor</div>
+      <div class="copy-block" style="margin-top:8px;"><span class="copy-label">Message</span>Hi, I really valued working with you on the Switch4Schools capstone. I am moving into data analyst roles and a short recommendation from you would mean a lot. If it helps, you could mention the data cleaning and analysis I led on the 761k-record dataset and the dashboard work. Happy to return one.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">Priority 2, A2Z owner or manager</div>
+      <div class="copy-block" style="margin-top:8px;"><span class="copy-label">Message</span>Hi, thank you for backing the dashboard project. I am applying for data analyst roles and a brief LinkedIn recommendation would help a lot. A line or two on how the Power BI dashboard and the overdue-payments work helped the business would be perfect. Really appreciate it.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  ARK ABROAD · PRASANTH SANGARAJU RAMACHANDRARAJU · LINKEDIN REBUILD PLAYBOOK · CONFIDENTIAL<br>
+  <span style="margin-top:6px;display:block;">Built by Ark Abroad · arkabroad.xyz</span>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
